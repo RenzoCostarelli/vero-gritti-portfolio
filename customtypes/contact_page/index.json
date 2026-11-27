@@ -1,0 +1,118 @@
+{
+  "Encabezado": {
+    "eyebrow": {
+      "type": "Text",
+      "config": { "label": "Antetítulo", "placeholder": "Contacto" }
+    },
+    "heading": {
+      "type": "Text",
+      "config": {
+        "label": "Encabezado",
+        "placeholder": "Empecemos con una conversación."
+      }
+    },
+    "availability": {
+      "type": "Text",
+      "config": {
+        "label": "Bajada de disponibilidad",
+        "placeholder": "Disponible para roles de Brand Strategy Lead, Head of Design o Dirección Creativa en agencias creativas, consultoras estratégicas u organizaciones con foco en marca."
+      }
+    }
+  },
+  "Datos de contacto": {
+    "phone_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta de teléfono", "placeholder": "Teléfono" }
+    },
+    "based_in_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta de ubicación", "placeholder": "Basada en" }
+    },
+    "response_time_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta de tiempo de respuesta", "placeholder": "Tiempo de respuesta" }
+    },
+    "response_time_value": {
+      "type": "Text",
+      "config": {
+        "label": "Texto de tiempo de respuesta",
+        "placeholder": "Normalmente respondo dentro de las 24 horas."
+      }
+    }
+  },
+  "Formulario": {
+    "form_full_name_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta: nombre completo", "placeholder": "Nombre completo" }
+    },
+    "form_name_placeholder": {
+      "type": "Text",
+      "config": { "label": "Placeholder: nombre", "placeholder": "Tu nombre" }
+    },
+    "form_email_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta: email", "placeholder": "Email" }
+    },
+    "form_email_placeholder": {
+      "type": "Text",
+      "config": { "label": "Placeholder: email", "placeholder": "tu@email.com" }
+    },
+    "form_organisation_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta: organización", "placeholder": "Organización" }
+    },
+    "form_organisation_placeholder": {
+      "type": "Text",
+      "config": { "label": "Placeholder: organización", "placeholder": "Empresa o estudio (opcional)" }
+    },
+    "form_area_of_interest_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta: área de interés", "placeholder": "Área de interés" }
+    },
+    "form_select_service_placeholder": {
+      "type": "Text",
+      "config": { "label": "Placeholder: elegir servicio", "placeholder": "Elegí un servicio" }
+    },
+    "form_general_inquiry_label": {
+      "type": "Text",
+      "config": { "label": "Opción: consulta general", "placeholder": "Consulta general" }
+    },
+    "form_message_label": {
+      "type": "Text",
+      "config": { "label": "Etiqueta: mensaje", "placeholder": "Mensaje" }
+    },
+    "form_message_placeholder": {
+      "type": "Text",
+      "config": {
+        "label": "Placeholder: mensaje",
+        "placeholder": "Contanos sobre tu proyecto o simplemente saludá."
+      }
+    },
+    "form_send_label": {
+      "type": "Text",
+      "config": { "label": "Botón: enviar", "placeholder": "Enviar mensaje" }
+    },
+    "form_sending_label": {
+      "type": "Text",
+      "config": { "label": "Botón: enviando", "placeholder": "Enviando…" }
+    },
+    "form_success_title": {
+      "type": "Text",
+      "config": { "label": "Título de éxito", "placeholder": "Mensaje recibido." }
+    },
+    "form_success_body": {
+      "type": "Text",
+      "config": {
+        "label": "Texto de éxito",
+        "placeholder": "Gracias por escribir. Te voy a responder dentro de las 24 horas."
+      }
+    },
+    "form_error_alert": {
+      "type": "Text",
+      "config": {
+        "label": "Mensaje de error",
+        "placeholder": "Hubo un problema al enviar tu mensaje. Por favor escribí directamente a: hola@veronicarosittogritti.com"
+      }
+    }
+  }
+}

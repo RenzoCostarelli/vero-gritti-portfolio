@@ -1,14 +1,24 @@
 ---
-import { createClient } from "../../lib/prismicio";
-import type { PortfolioDocument } from "../../types/prismic";
+import { createClient, getPortfolioDocuments } from "../../lib/prismicio";
+import { PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
+import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import ProjectCard from "../ProjectCard.astro";
 
+interface Props {
+  locale: Locale;
+  allLabel: string;
+}
+
+const { locale, allLabel } = Astro.props;
 const client = createClient();
-const projects = await client.getAllByType<PortfolioDocument>("portfolio");
+const projects = await getPortfolioDocuments(
+  client,
+  PRISMIC_LANG_BY_LOCALE[locale],
+);
 
 const categories = [
-  "Todos",
+  allLabel,
   ...Array.from(new Set(projects.map((p) => p.data.category))),
 ];
 ---
@@ -18,39 +28,33 @@ const categories = [
     <!-- Filter buttons -->
     <Reveal
       class="mb-12 flex flex-wrap items-center gap-2 border-y border-border py-4"
+      data-all-filter={allLabel}
     >
-      {
-        categories.map((cat) => (
-          <button
-            type="button"
-            data-filter={cat}
-            class:list={[
-              "rounded-full px-4 py-2 text-sm transition-colors",
-              cat === "Todos"
-                ? "bg-foreground text-background"
-                : "text-muted-foreground hover:text-foreground",
-            ]}
-          >
-            {cat}
-          </button>
-        ))
-      }
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-filter={cat}
+          class:list={[
+            "rounded-full px-4 py-2 text-sm transition-colors",
+            cat === allLabel
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:text-foreground",
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
     </Reveal>
 
     <!-- Project grid -->
     <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
-      {
-        projects.map((project, i) => (
-          <div
-            data-project-item
-            data-project-category={project.data.category}
-          >
-            <Reveal delay={(i % 2) * 0.08}>
-              <ProjectCard project={project} index={i} />
-            </Reveal>
-          </div>
-        ))
-      }
+      {projects.map((project, i) => (
+        <div data-project-item data-project-category={project.data.category}>
+          <Reveal delay={(i % 2) * 0.08}>
+            <ProjectCard project={project} locale={locale} index={i} />
+          </Reveal>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -60,6 +64,9 @@ const categories = [
     const buttons =
       document.querySelectorAll<HTMLButtonElement>("[data-filter]");
     const items = document.querySelectorAll<HTMLElement>("[data-project-item]");
+    const allFilter =
+      document.querySelector<HTMLElement>("[data-all-filter]")?.dataset
+        .allFilter ?? "All";
 
     function setActive(filter: string) {
       buttons.forEach((btn) => {
@@ -71,14 +78,14 @@ const categories = [
 
       items.forEach((item) => {
         const match =
-          filter === "Todos" || item.dataset.projectCategory === filter;
+          filter === allFilter || item.dataset.projectCategory === filter;
         item.style.display = match ? "" : "none";
       });
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        setActive(btn.dataset.filter ?? "Todos");
+        setActive(btn.dataset.filter ?? allFilter);
       });
     });
   }

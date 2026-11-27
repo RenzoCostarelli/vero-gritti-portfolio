@@ -1,0 +1,63 @@
+{
+  "Listado": {
+    "eyebrow": {
+      "type": "Text",
+      "config": { "label": "Antetítulo", "placeholder": "Portfolio" }
+    },
+    "heading": {
+      "type": "Text",
+      "config": {
+        "label": "Encabezado",
+        "placeholder": "Proyectos seleccionados en identidad, diseño digital y comunicación de marca."
+      }
+    },
+    "filter_all_label": {
+      "type": "Text",
+      "config": {
+        "label": "Etiqueta del filtro \"todos\"",
+        "placeholder": "Todos"
+      }
+    }
+  },
+  "Detalle de proyecto": {
+    "back_to_all_label": {
+      "type": "Text",
+      "config": {
+        "label": "Texto del enlace \"volver\"",
+        "placeholder": "Todos los proyectos"
+      }
+    },
+    "challenge_label": {
+      "type": "Text",
+      "config": { "label": "Título de sección: desafío", "placeholder": "El desafío" }
+    },
+    "role_label": {
+      "type": "Text",
+      "config": { "label": "Título de sección: rol", "placeholder": "Mi rol" }
+    },
+    "process_label": {
+      "type": "Text",
+      "config": { "label": "Título de sección: proceso", "placeholder": "Proceso" }
+    },
+    "result_label": {
+      "type": "Text",
+      "config": { "label": "Título de sección: resultado", "placeholder": "Resultado" }
+    },
+    "gallery_label": {
+      "type": "Text",
+      "config": { "label": "Título de sección: galería", "placeholder": "Galería" }
+    },
+    "close_label": {
+      "type": "Text",
+      "config": { "label": "Botón cerrar (lightbox)", "placeholder": "Cerrar" }
+    },
+    "previous_label": {
+      "type": "Text",
+      "config": { "label": "Botón anterior (lightbox)", "placeholder": "Anterior" }
+    },
+    "next_label": {
+      "type": "Text",
+      "config": { "label": "Botón siguiente (lightbox)", "placeholder": "Siguiente" }
+    }
+  }
+}

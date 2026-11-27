@@ -74,14 +74,77 @@ export type PortfolioDocumentData = {
   outcome: RichTextField;
 
   stats: GroupField<{ value: KeyTextField; label: KeyTextField }>;
+  gallery: GroupField<{ image: ImageField; caption: KeyTextField }>;
 
   meta_title: KeyTextField;
   meta_description: KeyTextField;
   meta_image: ImageField;
 };
 
+export type NavegacionDocumentData = {
+  brand_name: KeyTextField;
+  brand_tagline: KeyTextField;
+  nav_links: GroupField<{ label: KeyTextField; path: KeyTextField }>;
+};
+
+export type PortfolioPageDocumentData = {
+  eyebrow: KeyTextField;
+  heading: KeyTextField;
+  filter_all_label: KeyTextField;
+
+  back_to_all_label: KeyTextField;
+  challenge_label: KeyTextField;
+  role_label: KeyTextField;
+  process_label: KeyTextField;
+  result_label: KeyTextField;
+  gallery_label: KeyTextField;
+  close_label: KeyTextField;
+  previous_label: KeyTextField;
+  next_label: KeyTextField;
+};
+
+export type ContactPageDocumentData = {
+  eyebrow: KeyTextField;
+  heading: KeyTextField;
+  availability: KeyTextField;
+
+  phone_label: KeyTextField;
+  based_in_label: KeyTextField;
+  response_time_label: KeyTextField;
+  response_time_value: KeyTextField;
+
+  form_full_name_label: KeyTextField;
+  form_name_placeholder: KeyTextField;
+  form_email_label: KeyTextField;
+  form_email_placeholder: KeyTextField;
+  form_organisation_label: KeyTextField;
+  form_organisation_placeholder: KeyTextField;
+  form_area_of_interest_label: KeyTextField;
+  form_select_service_placeholder: KeyTextField;
+  form_general_inquiry_label: KeyTextField;
+  form_message_label: KeyTextField;
+  form_message_placeholder: KeyTextField;
+  form_send_label: KeyTextField;
+  form_sending_label: KeyTextField;
+  form_success_title: KeyTextField;
+  form_success_body: KeyTextField;
+  form_error_alert: KeyTextField;
+};
+
 export type HomeDocument = PrismicDocumentWithoutUID<HomeDocumentData, "home">;
 export type PortfolioDocument = PrismicDocumentWithUID<
   PortfolioDocumentData,
   "portfolio"
+>;
+export type NavegacionDocument = PrismicDocumentWithoutUID<
+  NavegacionDocumentData,
+  "navegacion"
+>;
+export type PortfolioPageDocument = PrismicDocumentWithoutUID<
+  PortfolioPageDocumentData,
+  "portfolio_page"
+>;
+export type ContactPageDocument = PrismicDocumentWithoutUID<
+  ContactPageDocumentData,
+  "contact_page"
 >;

@@ -1,0 +1,65 @@
+---
+import { localizePath } from "../lib/i18n";
+import type { Locale } from "../types/i18n";
+
+interface Props {
+  locale: Locale;
+  label: string;
+  class?: string;
+}
+
+const { locale, label, class: className } = Astro.props;
+const pathname = Astro.url.pathname;
+const esHref = localizePath(pathname, "es");
+const enHref = localizePath(pathname, "en");
+---
+
+<div
+  class:list={["flex items-center gap-1.5 text-sm", className]}
+  data-language-switcher
+  role="group"
+  aria-label={label}
+>
+  <a
+    href={esHref}
+    data-lang="es"
+    class:list={[
+      "tracking-wide transition-colors",
+      locale === "es"
+        ? "font-bold text-foreground"
+        : "text-muted-foreground hover:text-foreground",
+    ]}
+    aria-current={locale === "es" ? "true" : undefined}
+  >
+    ES
+  </a>
+  <span class="text-muted-foreground/40" aria-hidden="true">/</span>
+  <a
+    href={enHref}
+    data-lang="en"
+    class:list={[
+      "tracking-wide transition-colors",
+      locale === "en"
+        ? "font-bold text-foreground"
+        : "text-muted-foreground hover:text-foreground",
+    ]}
+    aria-current={locale === "en" ? "true" : undefined}
+  >
+    EN
+  </a>
+</div>
+
+<script>
+  import { LOCALE_STORAGE_KEY } from "../lib/i18n";
+
+  document
+    .querySelectorAll<HTMLAnchorElement>(
+      "[data-language-switcher] a[data-lang]",
+    )
+    .forEach((link) => {
+      link.addEventListener("click", () => {
+        const lang = link.dataset.lang;
+        if (lang) localStorage.setItem(LOCALE_STORAGE_KEY, lang);
+      });
+    });
+</script>

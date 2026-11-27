@@ -1,11 +1,26 @@
 ---
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/contact", label: "Contact" },
-];
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { localizePath, PRISMIC_LANG_BY_LOCALE, useTranslations } from "../lib/i18n";
+import { createClient, getNavegacionDocument } from "../lib/prismicio";
+import type { Locale } from "../types/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = useTranslations(locale);
+const client = createClient();
+const nav = await getNavegacionDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
+const { brand_name, brand_tagline, nav_links } = nav.data;
+
+const links = nav_links.map((item) => ({
+  path: item.path || "/",
+  label: item.label ?? "",
+}));
 
 const pathname = Astro.url.pathname;
+const homeHref = localizePath("/", locale);
 ---
 
 <header
@@ -16,58 +31,61 @@ const pathname = Astro.url.pathname;
     class="mx-auto flex container items-center justify-between px-5 py-4 md:px-0 5 mb:pb-10"
   >
     <a
-      href="/"
+      href={homeHref}
       class="group flex flex-col leading-none"
-      aria-label="Verónica Rositto Gritti — home"
+      aria-label={`${brand_name} — home`}
     >
       <span class="font-serif text-lg md:text-[2.075rem]">
-        Verónica Rositto Gritti
+        {brand_name}
       </span>
       <span
         class="mt-0.5 text-[6px] uppercase tracking-[0.18em] text-muted-foreground"
       >
-        GRAPHIC DESIGNER · BRAND STRATEGIC · CREATIVE DIRECTION
+        {brand_tagline}
       </span>
     </a>
 
-    <ul class="hidden items-center gap-8 md:flex">
-      {
-        links.map((link) => {
-          const active =
-            link.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(link.href);
-          return (
-            <li>
-              <a href={link.href} class="group relative text-sm tracking-wide">
-                <span
-                  class:list={[
-                    "transition-colors",
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  ]}
-                >
-                  {link.label}
-                </span>
-                <span
-                  class:list={[
-                    "absolute -bottom-1 left-0 h-px bg-foreground transition-all duration-300",
-                    active ? "w-full" : "w-0 group-hover:w-full",
-                  ]}
-                />
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
+    <div class="hidden items-center gap-8 md:flex">
+      <ul class="flex items-center gap-8">
+        {
+          links.map((link) => {
+            const href = localizePath(link.path, locale);
+            const active =
+              link.path === "/" ? pathname === href : pathname.startsWith(href);
+            return (
+              <li>
+                <a href={href} class="group relative text-sm tracking-wide">
+                  <span
+                    class:list={[
+                      "transition-colors",
+                      active
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    ]}
+                  >
+                    {link.label}
+                  </span>
+                  <span
+                    class:list={[
+                      "absolute -bottom-1 left-0 h-px bg-foreground transition-all duration-300",
+                      active ? "w-full" : "w-0 group-hover:w-full",
+                    ]}
+                  />
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
+    </div>
 
     <button
       type="button"
       id="menu-toggle"
       class="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
-      aria-label="Toggle menu"
+      aria-label={dict.nav.toggleMenu}
       aria-expanded="false"
     >
       <span
@@ -87,14 +105,13 @@ const pathname = Astro.url.pathname;
     <ul class="flex flex-col px-5 py-2">
       {
         links.map((link, index) => {
+          const href = localizePath(link.path, locale);
           const active =
-            link.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(link.href);
+            link.path === "/" ? pathname === href : pathname.startsWith(href);
           return (
             <li>
               <a
-                href={link.href}
+                href={href}
                 class:list={[
                   "flex items-center justify-between border-b border-border py-4 font-serif text-2xl",
                   active ? "text-foreground" : "text-muted-foreground",
@@ -107,6 +124,14 @@ const pathname = Astro.url.pathname;
           );
         })
       }
+      <li class="flex items-center justify-between py-4">
+        <span
+          class="text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
+          {dict.nav.languageLabel}
+        </span>
+        <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
+      </li>
     </ul>
   </div>
 </header>
@@ -138,7 +163,7 @@ const pathname = Astro.url.pathname;
     const open = !isOpen;
 
     menuToggle?.setAttribute("aria-expanded", String(open));
-    mobileMenu?.classList.toggle("max-h-64", open);
+    mobileMenu?.classList.toggle("max-h-80", open);
     mobileMenu?.classList.toggle("max-h-0", !open);
     hamburgerTop?.classList.toggle("translate-y-[3.5px]", open);
     hamburgerTop?.classList.toggle("rotate-45", open);

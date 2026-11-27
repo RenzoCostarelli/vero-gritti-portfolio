@@ -1,15 +1,22 @@
 ---
 import { asText, isFilled } from "@prismicio/client";
-import type { PortfolioDocument } from "../../types/prismic";
+import { localizePath } from "../../lib/i18n";
+import type {
+  PortfolioDocument,
+  PortfolioPageDocumentData,
+} from "../../types/prismic";
+import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import TextReveal from "../animations/TextReveal.astro";
 
 interface Props {
   project: PortfolioDocument;
   next: PortfolioDocument;
+  locale: Locale;
+  labels: PortfolioPageDocumentData;
 }
 
-const { project } = Astro.props;
+const { project, locale, labels } = Astro.props;
 const {
   title,
   category,
@@ -22,6 +29,7 @@ const {
   role,
   process,
   outcome,
+  gallery,
 } = project.data;
 ---
 
@@ -31,7 +39,7 @@ const {
     <div class="mx-auto max-w-7xl">
       <Reveal>
         <a
-          href="/portfolio"
+          href={localizePath("/portfolio", locale)}
           class="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <svg
@@ -49,13 +57,11 @@ const {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-          Todos los proyectos
+          {labels.back_to_all_label}
         </a>
       </Reveal>
 
-      <div
-        class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
-      >
+      <div class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
         <span>{category}</span>
         <span class="h-1 w-1 rounded-full bg-accent"></span>
         <span>{year}</span>
@@ -100,22 +106,16 @@ const {
   <section class="border-t border-border px-5 py-20 md:px-10 md:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
-        <p
-          class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
-        >
-          El desafío
+        <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          {labels.challenge_label}
         </p>
-        <p
-          class="mt-6 text-pretty text-xl font-light leading-relaxed md:text-2xl"
-        >
+        <p class="mt-6 text-pretty text-xl font-light leading-relaxed md:text-2xl">
           {asText(challenge)}
         </p>
       </div>
       <div>
-        <p
-          class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
-        >
-          Mi rol
+        <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          {labels.role_label}
         </p>
         <p class="mt-6 text-pretty leading-relaxed text-muted-foreground">
           {asText(role)}
@@ -128,42 +128,147 @@ const {
   <section class="border-t border-border px-5 py-20 md:px-10 md:py-28">
     <div class="mx-auto max-w-7xl">
       <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-        Proceso
+        {labels.process_label}
       </p>
       <ul class="mt-10 border-t border-border">
-        {
-          process.map((item, i) => (
-            <Reveal
-              as="li"
-              delay={i * 0.05}
-              class="group flex items-baseline gap-6 border-b border-border py-6 transition-colors hover:text-accent md:gap-10 md:py-8"
-            >
-              <span class="font-mono text-xs text-muted-foreground">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span class="font-serif text-2xl font-light tracking-tight transition-transform duration-500 group-hover:translate-x-2 md:text-3xl">
-                {item.step}
-              </span>
-            </Reveal>
-          ))
-        }
+        {process.map((item, i) => (
+          <Reveal
+            as="li"
+            delay={i * 0.05}
+            class="group flex items-baseline gap-6 border-b border-border py-6 transition-colors hover:text-accent md:gap-10 md:py-8"
+          >
+            <span class="font-mono text-xs text-muted-foreground">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="font-serif text-2xl font-light tracking-tight transition-transform duration-500 group-hover:translate-x-2 md:text-3xl">
+              {item.step}
+            </span>
+          </Reveal>
+        ))}
       </ul>
 
-      {
-        isFilled.richText(outcome) && (
-          <Reveal class="mt-14 max-w-3xl border-l-2 border-accent pl-6">
-            <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              Resultado
-            </p>
-            <p class="mt-4 text-pretty text-xl font-light leading-relaxed md:text-2xl">
-              {asText(outcome)}
-            </p>
-          </Reveal>
-        )
-      }
+      {isFilled.richText(outcome) && (
+        <Reveal class="mt-14 max-w-3xl border-l-2 border-accent pl-6">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            {labels.result_label}
+          </p>
+          <p class="mt-4 text-pretty text-xl font-light leading-relaxed md:text-2xl">
+            {asText(outcome)}
+          </p>
+        </Reveal>
+      )}
     </div>
   </section>
+
+  <!-- Gallery -->
+  {isFilled.group(gallery) && (
+    <section class="border-t border-border px-5 py-20 md:px-10 md:py-28">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          {labels.gallery_label}
+        </p>
+        <Reveal
+          as="div"
+          class="swiper mt-10"
+          data-gallery-swiper
+        >
+          <div class="swiper-wrapper">
+            {gallery.map((item) => (
+              <div
+                class="swiper-slide group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-sm bg-muted"
+                data-gallery-item
+                data-gallery-src={item.image.url}
+                data-gallery-alt={item.image.alt || title || ""}
+                data-gallery-caption={item.caption || ""}
+                role="button"
+                tabindex="0"
+              >
+                <img
+                  src={item.image.url || "/placeholder.svg"}
+                  alt={item.image.alt || title || ""}
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )}
 </article>
+
+{isFilled.group(gallery) && (
+  <div
+    data-gallery-lightbox
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-background/95 p-5 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      data-gallery-close
+      aria-label={labels.close_label}
+      class="absolute right-5 top-5 text-sm uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {labels.close_label}
+    </button>
+
+    <button
+      type="button"
+      data-gallery-prev
+      aria-label={labels.previous_label}
+      class="absolute left-2 top-1/2 -translate-y-1/2 p-3 text-muted-foreground transition-colors hover:text-foreground md:left-6"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+
+    <figure class="flex max-h-full max-w-full flex-col items-center gap-4">
+      <img
+        data-gallery-image
+        src=""
+        alt=""
+        class="max-h-[80vh] max-w-full object-contain"
+      />
+      <figcaption
+        data-gallery-figcaption
+        class="text-center text-sm text-muted-foreground"
+      />
+    </figure>
+
+    <button
+      type="button"
+      data-gallery-next
+      aria-label={labels.next_label}
+      class="absolute right-2 top-1/2 -translate-y-1/2 p-3 text-muted-foreground transition-colors hover:text-foreground md:right-6"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+)}
 
 <script>
   import { gsap, ScrollTrigger } from "../../lib/gsap";
@@ -197,4 +302,118 @@ const {
 
   initParallax();
   document.addEventListener("astro:page-load", initParallax);
+</script>
+
+<script>
+  function initGalleryLightbox() {
+    const lightbox = document.querySelector<HTMLElement>(
+      "[data-gallery-lightbox]",
+    );
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-gallery-item]"),
+    );
+    if (!lightbox || !items.length) return;
+    if (lightbox.dataset.galleryInitialized) return;
+    lightbox.dataset.galleryInitialized = "true";
+
+    const imageRef = lightbox.querySelector<HTMLImageElement>(
+      "[data-gallery-image]",
+    );
+    const figcaptionRef = lightbox.querySelector<HTMLElement>(
+      "[data-gallery-figcaption]",
+    );
+    if (!imageRef || !figcaptionRef) return;
+    const lightboxEl = lightbox;
+    const imageEl = imageRef;
+    const figcaptionEl = figcaptionRef;
+
+    let activeIndex = 0;
+
+    function show(index: number) {
+      activeIndex = (index + items.length) % items.length;
+      const item = items[activeIndex];
+      imageEl.src = item.dataset.gallerySrc ?? "";
+      imageEl.alt = item.dataset.galleryAlt ?? "";
+      const caption = item.dataset.galleryCaption ?? "";
+      figcaptionEl.textContent = caption;
+      figcaptionEl.hidden = !caption;
+    }
+
+    function open(index: number) {
+      show(index);
+      lightboxEl.classList.remove("hidden");
+      lightboxEl.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function close() {
+      lightboxEl.classList.add("hidden");
+      lightboxEl.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    items.forEach((item, i) => {
+      item.addEventListener("click", () => open(i));
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(i);
+        }
+      });
+    });
+
+    lightboxEl
+      .querySelector("[data-gallery-close]")
+      ?.addEventListener("click", close);
+    lightboxEl
+      .querySelector("[data-gallery-prev]")
+      ?.addEventListener("click", () => show(activeIndex - 1));
+    lightboxEl
+      .querySelector("[data-gallery-next]")
+      ?.addEventListener("click", () => show(activeIndex + 1));
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightboxEl.classList.contains("hidden")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(activeIndex - 1);
+      if (e.key === "ArrowRight") show(activeIndex + 1);
+    });
+  }
+
+  initGalleryLightbox();
+  document.addEventListener("astro:page-load", initGalleryLightbox);
+</script>
+
+<script>
+  import Swiper from "swiper";
+  import "swiper/css";
+
+  const instances = new WeakMap<HTMLElement, Swiper>();
+
+  function initGallerySwipers() {
+    const containers = document.querySelectorAll<HTMLElement>(
+      "[data-gallery-swiper]",
+    );
+
+    containers.forEach((el) => {
+      instances.get(el)?.destroy(true, true);
+
+      const swiper = new Swiper(el, {
+        slidesPerView: 1.25,
+        spaceBetween: 12,
+        grabCursor: true,
+        breakpoints: {
+          768: { slidesPerView: 3.2 },
+        },
+      });
+      instances.set(el, swiper);
+    });
+  }
+
+  initGallerySwipers();
+  document.addEventListener("astro:page-load", initGallerySwipers);
 </script>

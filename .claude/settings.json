@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"http://localhost:4321/\")",
+      "Bash(curl -s \"http://localhost:4321/en\")",
+      "Bash(grep -oE 'data-language-switcher.{0,400}')",
+      "Bash(curl -s \"http://localhost:4321/portfolio\")",
+      "Bash(curl -s \"http://localhost:4321/en/portfolio\")",
+      "Bash(curl -s \"http://localhost:4321/en/portfolio/winn-we-innovate\")",
+      "Bash(curl -s -o /dev/null -w \"es=%{http_code}\\\\n\" \"http://localhost:4321/portfolio/winn-we-innovate\")",
+      "Bash(curl -s -o /dev/null -w \"en=%{http_code}\\\\n\" \"http://localhost:4321/en/portfolio/winn-we-innovate\")",
+      "Bash(curl -s \"http://localhost:4321/contact\")",
+      "Bash(curl -s \"http://localhost:4321/en/contact\")",
+      "Bash(node _lang-switch-test.mjs)",
+      "Bash(rm -f _lang-switch-test.mjs _lang-switch-debug.mjs _lang-switch-debug2.mjs _lang-switch-debug3.mjs)",
+      "Bash(curl -s -o /dev/null -w \"en=%{http_code}\\\\n\" \"http://localhost:4321/en\")",
+      "Bash(rm -f _lang-switch-test.mjs)",
+      "Bash(pnpm astro *)",
+      "Bash(rm -rf dist)",
+      "mcp__prismic__diff_documents",
+      "mcp__prismic__get_documents",
+      "mcp__prismic__get_document_publication",
+      "Bash(node _swiper-test.mjs)",
+      "Bash(rm -f _swiper-test.mjs)"
+    ]
+  }
+}

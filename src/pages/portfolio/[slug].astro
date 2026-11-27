@@ -1,5 +1,11 @@
 ---
-import { createClient } from "../../lib/prismicio";
+import {
+  createClient,
+  DEFAULT_PRISMIC_LANG,
+  getPortfolioDocuments,
+  getPortfolioPageDocument,
+} from "../../lib/prismicio";
+import { resolveLocale, PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
 import type { PortfolioDocument } from "../../types/prismic";
 import Layout from "../../layouts/Layout.astro";
 import ProjectDetail from "../../components/portfolio/ProjectDetail.astro";
@@ -8,7 +14,7 @@ import { asText } from "@prismicio/client";
 
 export async function getStaticPaths() {
   const client = createClient();
-  const projects = await client.getAllByType<PortfolioDocument>("portfolio");
+  const projects = await getPortfolioDocuments(client, DEFAULT_PRISMIC_LANG);
 
   return projects.map((project, index) => {
     const next = projects[(index + 1) % projects.length];
@@ -25,12 +31,24 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const client = createClient();
+const page = await getPortfolioPageDocument(
+  client,
+  PRISMIC_LANG_BY_LOCALE[locale],
+);
 ---
 
 <Layout
+  locale={locale}
   title={`${project.data.title} — Verónica Rositto Gritti`}
   description={asText(project.data.summary)}
 >
-  <ProjectDetail project={project} next={next} />
-  <ContactInfo />
+  <ProjectDetail
+    project={project}
+    next={next}
+    locale={locale}
+    labels={page.data}
+  />
+  <ContactInfo locale={locale} />
 </Layout>

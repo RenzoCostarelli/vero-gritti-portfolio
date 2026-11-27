@@ -1,12 +1,18 @@
 ---
 import { asText } from "@prismicio/client";
-import { createClient } from "../../lib/prismicio";
-import type { HomeDocument } from "../../types/prismic";
+import { createClient, getHomeDocument } from "../../lib/prismicio";
+import { PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
+import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import TextReveal from "../animations/TextReveal.astro";
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
 const client = createClient();
-const page = await client.getSingle<HomeDocument>("home");
+const page = await getHomeDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
 const {
   about_eyebrow,
   photo,

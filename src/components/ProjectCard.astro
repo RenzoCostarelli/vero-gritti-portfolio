@@ -1,17 +1,22 @@
 ---
+import { localizePath } from "../lib/i18n";
 import type { PortfolioDocument } from "../types/prismic";
+import type { Locale } from "../types/i18n";
 
 interface Props {
   project: PortfolioDocument;
+  locale: Locale;
   index?: number;
   className?: string;
 }
 
-const { project, index, className } = Astro.props;
+const { project, locale, index, className } = Astro.props;
 const { title, category, year, cover } = project.data;
 ---
 
-<a href={`/portfolio/${project.uid}`} class:list={["group block", className]}>
+<a
+  href={localizePath(`/portfolio/${project.uid}`, locale)}
+  class:list={["group block", className]}>
   <div
     class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-neutral-100"
   >

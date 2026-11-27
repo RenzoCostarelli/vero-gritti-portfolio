@@ -3,18 +3,40 @@ import Font from "astro/components/Font.astro";
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import NavBar from "../components/NavBar.astro";
+import { LOCALE_STORAGE_KEY, resolveLocale } from "../lib/i18n";
+import type { Locale } from "../types/i18n";
 
 interface Props {
   title?: string;
   description?: string;
+  locale?: Locale;
 }
 
-const { title = "Verónica Rositto Gritti", description } = Astro.props;
+const {
+  title = "Verónica Rositto Gritti",
+  description,
+  locale = resolveLocale(Astro.currentLocale),
+} = Astro.props;
 ---
 
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ locale, LOCALE_STORAGE_KEY }}>
+      (function () {
+        try {
+          var pathname = window.location.pathname;
+          var isRoot =
+            pathname === "/" || pathname === "/en" || pathname === "/en/";
+          if (!isRoot) return;
+          var preferred = localStorage.getItem(LOCALE_STORAGE_KEY);
+          if (preferred !== "es" && preferred !== "en") return;
+          if (preferred === locale) return;
+          var target = preferred === "en" ? "/en" : "/";
+          if (target !== pathname) window.location.replace(target);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
@@ -29,7 +51,7 @@ const { title = "Verónica Rositto Gritti", description } = Astro.props;
   </head>
   <body class="font-sans antialiased">
     <main>
-      <NavBar />
+      <NavBar locale={locale} />
       <slot />
     </main>
     <script>

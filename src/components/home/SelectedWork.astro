@@ -1,12 +1,19 @@
 ---
-import { createClient } from "../../lib/prismicio";
-import type { HomeDocument, PortfolioDocument } from "../../types/prismic";
+import { createClient, getHomeDocument } from "../../lib/prismicio";
+import { localizePath, PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
+import type { PortfolioDocument } from "../../types/prismic";
+import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import TextReveal from "../animations/TextReveal.astro";
 import ProjectCard from "../ProjectCard.astro";
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
 const client = createClient();
-const page = await client.getSingle<HomeDocument>("home");
+const page = await getHomeDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
 const { work_eyebrow, work_heading, link_label, featured_projects } =
   page.data;
 
@@ -16,7 +23,8 @@ const projectIds = projectLinks
     (link): link is Extract<typeof link, { link_type: "Document" }> =>
       link.link_type === "Document",
   )
-  .map((link) => link.id);
+  .map((link) => link.id)
+  .filter((id): id is string => Boolean(id));
 
 const projectDocs = projectIds.length
   ? await client.getByIDs<PortfolioDocument>(projectIds)
@@ -46,7 +54,7 @@ const featured = projectIds
       </div>
       <Reveal>
         <a
-          href="/portfolio"
+          href={localizePath("/portfolio", locale)}
           class="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           {link_label}
@@ -58,7 +66,7 @@ const featured = projectIds
       {
         featured.map((project, i) => (
           <Reveal delay={(i % 2) * 0.08}>
-            <ProjectCard project={project} index={i} />
+            <ProjectCard project={project} locale={locale} index={i} />
           </Reveal>
         ))
       }

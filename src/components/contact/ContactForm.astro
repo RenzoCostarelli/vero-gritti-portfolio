@@ -1,6 +1,13 @@
 ---
-import { services } from "../../lib/data/prjects";
+import type { ContactPageDocumentData } from "../../types/prismic";
 import Reveal from "../animations/Reveal.astro";
+
+interface Props {
+  labels: ContactPageDocumentData;
+  serviceTitles: string[];
+}
+
+const { labels, serviceTitles } = Astro.props;
 ---
 
 <form
@@ -16,7 +23,7 @@ import Reveal from "../animations/Reveal.astro";
         for="name"
         class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
       >
-        Full name <span class="text-accent">*</span>
+        {labels.form_full_name_label} <span class="text-accent">*</span>
       </label>
       <input
         id="name"
@@ -24,7 +31,7 @@ import Reveal from "../animations/Reveal.astro";
         type="text"
         required
         autocomplete="name"
-        placeholder="Your name"
+        placeholder={labels.form_name_placeholder}
         class="w-full border-0 border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
       />
     </Reveal>
@@ -34,7 +41,7 @@ import Reveal from "../animations/Reveal.astro";
         for="email"
         class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
       >
-        Email <span class="text-accent">*</span>
+        {labels.form_email_label} <span class="text-accent">*</span>
       </label>
       <input
         id="email"
@@ -42,7 +49,7 @@ import Reveal from "../animations/Reveal.astro";
         type="email"
         required
         autocomplete="email"
-        placeholder="your@email.com"
+        placeholder={labels.form_email_placeholder}
         class="w-full border-0 border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
       />
     </Reveal>
@@ -53,14 +60,14 @@ import Reveal from "../animations/Reveal.astro";
       for="organization"
       class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
     >
-      Organisation
+      {labels.form_organisation_label}
     </label>
     <input
       id="organization"
       name="organization"
       type="text"
       autocomplete="organization"
-      placeholder="Company or studio (optional)"
+      placeholder={labels.form_organisation_placeholder}
       class="w-full border-0 border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
     />
   </Reveal>
@@ -70,7 +77,7 @@ import Reveal from "../animations/Reveal.astro";
       for="interest"
       class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
     >
-      Area of interest
+      {labels.form_area_of_interest_label}
     </label>
     <div class="relative">
       <select
@@ -79,9 +86,17 @@ import Reveal from "../animations/Reveal.astro";
         data-interest-select
         class="w-full appearance-none border-0 border-b border-border bg-transparent py-3 text-sm text-muted-foreground transition-colors focus:border-foreground focus:outline-none"
       >
-        <option value="" disabled selected>Select a service</option>
-        {services.map((s) => <option value={s.title}>{s.title}</option>)}
-        <option value="General inquiry">General inquiry</option>
+        <option value="" disabled selected>
+          {labels.form_select_service_placeholder}
+        </option>
+        {
+          serviceTitles.map((title) => (
+            <option value={title}>{title}</option>
+          ))
+        }
+        <option value={labels.form_general_inquiry_label}>
+          {labels.form_general_inquiry_label}
+        </option>
       </select>
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -105,14 +120,14 @@ import Reveal from "../animations/Reveal.astro";
       for="message"
       class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
     >
-      Message <span class="text-accent">*</span>
+      {labels.form_message_label} <span class="text-accent">*</span>
     </label>
     <textarea
       id="message"
       name="message"
       required
       rows={5}
-      placeholder="Describe your project or simply say hello."
+      placeholder={labels.form_message_placeholder}
       class="w-full resize-none border-0 border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
     ></textarea>
   </Reveal>
@@ -120,9 +135,11 @@ import Reveal from "../animations/Reveal.astro";
   <Reveal delay={0.16}>
     <button
       type="submit"
+      data-submit-label={labels.form_send_label}
+      data-sending-label={labels.form_sending_label}
       class="group inline-flex items-center gap-3 bg-foreground px-8 py-4 text-sm tracking-wide text-background transition-colors hover:bg-accent"
     >
-      Send message
+      {labels.form_send_label}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -147,10 +164,13 @@ import Reveal from "../animations/Reveal.astro";
   id="form-success"
   class="hidden border-l-2 border-accent pl-6"
   aria-live="polite"
+  data-error-alert={labels.form_error_alert}
 >
-  <p class="font-serif text-2xl font-light tracking-tight">Message received.</p>
+  <p class="font-serif text-2xl font-light tracking-tight">
+    {labels.form_success_title}
+  </p>
   <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">
-    Thank you for reaching out. I'll be in touch within 24 hours.
+    {labels.form_success_body}
   </p>
 </div>
 
@@ -179,9 +199,11 @@ import Reveal from "../animations/Reveal.astro";
       e.preventDefault();
 
       const btn = form.querySelector<HTMLButtonElement>('[type="submit"]');
+      const sendingLabel = btn?.dataset.sendingLabel ?? "Sending…";
+      const submitLabel = btn?.dataset.submitLabel ?? "Send message";
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "Sending…";
+        btn.textContent = sendingLabel;
       }
 
       // Configure your form action endpoint here.
@@ -199,10 +221,11 @@ import Reveal from "../animations/Reveal.astro";
       } catch {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "Send message";
+          btn.textContent = submitLabel;
         }
         alert(
-          "There was an issue sending your message. Please try emailing directly: hola@veronicarosittogritti.com",
+          success.dataset.errorAlert ??
+            "There was an issue sending your message. Please try emailing directly: hola@veronicarosittogritti.com",
         );
       }
     });

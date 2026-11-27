@@ -1,0 +1,37 @@
+{
+  "Principal": {
+    "brand_name": {
+      "type": "Text",
+      "config": {
+        "label": "Logo",
+        "placeholder": "Verónica Rositto Gritti"
+      }
+    },
+    "brand_tagline": {
+      "type": "Text",
+      "config": {
+        "label": "Tagline (bajada bajo el nombre)",
+        "placeholder": "DISEÑADORA GRÁFICA · ESTRATEGIA DE MARCA · DIRECCIÓN CREATIVA"
+      }
+    },
+    "nav_links": {
+      "type": "Group",
+      "config": {
+        "label": "Enlaces del menú",
+        "fields": {
+          "label": {
+            "type": "Text",
+            "config": { "label": "Etiqueta", "placeholder": "Inicio" }
+          },
+          "path": {
+            "type": "Text",
+            "config": {
+              "label": "Ruta interna (sin el prefijo /en)",
+              "placeholder": "/portfolio"
+            }
+          }
+        }
+      }
+    }
+  }
+}

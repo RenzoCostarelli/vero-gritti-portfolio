@@ -4,16 +4,29 @@ import Reveal from "../../components/animations/Reveal.astro";
 import TextReveal from "../../components/animations/TextReveal.astro";
 import ContactForm from "../../components/contact/ContactForm.astro";
 import ContactInfo from "../../components/home/ContactInfo.astro";
+import { resolveLocale, PRISMIC_LANG_BY_LOCALE, useTranslations } from "../../lib/i18n";
+import {
+  createClient,
+  getContactPageDocument,
+  getHomeDocument,
+} from "../../lib/prismicio";
+
+const locale = resolveLocale(Astro.currentLocale);
+const dict = useTranslations(locale);
+const client = createClient();
+const page = await getContactPageDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
+const home = await getHomeDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
+const serviceTitles = home.data.services.map((service) => service.title ?? "");
 
 const contactItems = [
   {
-    label: "Email",
+    label: page.data.form_email_label,
     value: "hola@veronicarosittogritti.com",
     href: "mailto:hola@veronicarosittogritti.com",
     external: false,
   },
   {
-    label: "Phone",
+    label: page.data.phone_label,
     value: "+54 9 341 515 0801",
     href: "tel:+5493415150801",
     external: false,
@@ -28,8 +41,9 @@ const contactItems = [
 ---
 
 <Layout
-  title="Contact — Verónica Rositto Gritti"
-  description="Available for Brand Strategy Lead, Head of Design or Creative Direction roles at creative agencies, strategic consultancies or brand-led organisations."
+  locale={locale}
+  title={dict.seo.contactTitle}
+  description={dict.seo.contactDescription}
 >
   <!-- Header -->
   <header class="px-5 pb-10 pt-36 md:px-10 md:pb-14 md:pt-44">
@@ -38,21 +52,19 @@ const contactItems = [
         <p
           class="text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
         >
-          Contact
+          {page.data.eyebrow}
         </p>
       </Reveal>
       <TextReveal
         as="h1"
-        text="Let's start with a conversation."
+        text={page.data.heading ?? ""}
         class="mt-6 max-w-3xl font-serif text-[clamp(2.5rem,6vw,5rem)] font-light leading-[1] tracking-tight"
       />
       <Reveal delay={0.1}>
         <p
           class="mt-6 max-w-xl text-pretty leading-relaxed text-muted-foreground"
         >
-          Available for Brand Strategy Lead, Head of Design or Creative
-          Direction roles at creative agencies, strategic consultancies or
-          brand-led organisations.
+          {page.data.availability}
         </p>
       </Reveal>
     </div>
@@ -85,7 +97,7 @@ const contactItems = [
             <p
               class="text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
             >
-              Based in
+              {page.data.based_in_label}
             </p>
             <p class="mt-2 font-serif text-xl font-light tracking-tight">
               Rosario, Argentina
@@ -95,10 +107,10 @@ const contactItems = [
             <p
               class="text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
             >
-              Response time
+              {page.data.response_time_label}
             </p>
             <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-              I typically respond within 24 hours.
+              {page.data.response_time_value}
             </p>
           </Reveal>
         </div>
@@ -114,10 +126,10 @@ const contactItems = [
 
       <!-- Form -->
       <div class="lg:col-span-7">
-        <ContactForm />
+        <ContactForm labels={page.data} serviceTitles={serviceTitles} />
       </div>
     </div>
   </section>
 
-  <ContactInfo />
+  <ContactInfo locale={locale} />
 </Layout>

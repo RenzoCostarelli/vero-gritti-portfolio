@@ -1,0 +1,21 @@
+---
+import About from "../../components/home/About.astro";
+import Clients from "../../components/home/Clients.astro";
+import ContactInfo from "../../components/home/ContactInfo.astro";
+import Hero from "../../components/home/Hero.astro";
+import SelectedWork from "../../components/home/SelectedWork.astro";
+import Services from "../../components/home/Services.astro";
+import Layout from "../../layouts/Layout.astro";
+import { resolveLocale } from "../../lib/i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+---
+
+<Layout locale={locale}>
+  <Hero locale={locale} />
+  <About locale={locale} />
+  <Services locale={locale} />
+  <SelectedWork locale={locale} />
+  <Clients locale={locale} />
+  <ContactInfo locale={locale} />
+</Layout>

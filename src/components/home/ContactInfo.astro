@@ -1,12 +1,27 @@
 ---
 import { asLink } from "@prismicio/client";
-import { createClient, linkResolver } from "../../lib/prismicio";
-import type { HomeDocument } from "../../types/prismic";
+import {
+  createClient,
+  getContactPageDocument,
+  getHomeDocument,
+  linkResolver,
+} from "../../lib/prismicio";
+import { PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
+import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import TextReveal from "../animations/TextReveal.astro";
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
 const client = createClient();
-const page = await client.getSingle<HomeDocument>("home");
+const page = await getHomeDocument(client, PRISMIC_LANG_BY_LOCALE[locale]);
+const contactLabels = await getContactPageDocument(
+  client,
+  PRISMIC_LANG_BY_LOCALE[locale],
+);
 const {
   heading_main,
   heading_secondary,
@@ -18,9 +33,14 @@ const {
 } = page.data;
 
 const contactItems = [
-  { label: "Email", value: email, href: `mailto:${email}`, external: false },
   {
-    label: "Teléfono",
+    label: contactLabels.data.form_email_label,
+    value: email,
+    href: `mailto:${email}`,
+    external: false,
+  },
+  {
+    label: contactLabels.data.phone_label,
     value: phone,
     href: `tel:${(phone ?? "").replace(/\s+/g, "")}`,
     external: false,
@@ -73,7 +93,7 @@ const contactItems = [
       }
       <Reveal delay={0.24}>
         <p class="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          Basada en
+          {contactLabels.data.based_in_label}
         </p>
         <p class="mt-2 font-serif text-xl font-light tracking-tight">
           {location}

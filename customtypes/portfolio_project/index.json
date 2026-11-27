@@ -81,6 +81,24 @@
         }
       }
     },
+    "Galería": {
+      "gallery": {
+        "type": "Group",
+        "config": {
+          "label": "Galería de imágenes",
+          "fields": {
+            "image": {
+              "type": "Image",
+              "config": { "label": "Imagen", "constraint": {}, "thumbnails": [] }
+            },
+            "caption": {
+              "type": "Text",
+              "config": { "label": "Pie de foto (opcional)" }
+            }
+          }
+        }
+      }
+    },
     "Estadísticas": {
       "stats": {
         "type": "Group",

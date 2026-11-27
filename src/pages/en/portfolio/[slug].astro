@@ -1,0 +1,56 @@
+---
+import {
+  createClient,
+  getPortfolioDocuments,
+  getPortfolioPageDocument,
+} from "../../../lib/prismicio";
+import { PRISMIC_LANG_BY_LOCALE, resolveLocale } from "../../../lib/i18n";
+import type { PortfolioDocument } from "../../../types/prismic";
+import Layout from "../../../layouts/Layout.astro";
+import ProjectDetail from "../../../components/portfolio/ProjectDetail.astro";
+import ContactInfo from "../../../components/home/ContactInfo.astro";
+import { asText } from "@prismicio/client";
+
+export async function getStaticPaths() {
+  const client = createClient();
+  const projects = await getPortfolioDocuments(
+    client,
+    PRISMIC_LANG_BY_LOCALE.en,
+  );
+
+  return projects.map((project, index) => {
+    const next = projects[(index + 1) % projects.length];
+    return {
+      params: { slug: project.uid },
+      props: { project, next },
+    };
+  });
+}
+
+interface Props {
+  project: PortfolioDocument;
+  next: PortfolioDocument;
+}
+
+const { project, next } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const client = createClient();
+const page = await getPortfolioPageDocument(
+  client,
+  PRISMIC_LANG_BY_LOCALE[locale],
+);
+---
+
+<Layout
+  locale={locale}
+  title={`${project.data.title} — Verónica Rositto Gritti`}
+  description={asText(project.data.summary)}
+>
+  <ProjectDetail
+    project={project}
+    next={next}
+    locale={locale}
+    labels={page.data}
+  />
+  <ContactInfo locale={locale} />
+</Layout>

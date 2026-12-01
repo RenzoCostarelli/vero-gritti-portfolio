@@ -34,9 +34,16 @@
           "placeholder": "Identidad de marca · UI/UX · Lanzamiento · Plataforma B2B"
         }
       },
+      "thumbnail": {
+        "type": "Link",
+        "config": {
+          "label": "Portada (imagen, GIF o video)",
+          "select": "media"
+        }
+      },
       "cover": {
         "type": "Image",
-        "config": { "label": "Imagen de portada", "constraint": {}, "thumbnails": [] }
+        "config": { "label": "Imagen destacada", "constraint": {}, "thumbnails": [] }
       }
     },
     "Contenido": {

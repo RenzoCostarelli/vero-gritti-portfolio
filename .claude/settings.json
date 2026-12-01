@@ -21,7 +21,19 @@
       "mcp__prismic__get_documents",
       "mcp__prismic__get_document_publication",
       "Bash(node _swiper-test.mjs)",
-      "Bash(rm -f _swiper-test.mjs)"
+      "Bash(rm -f _swiper-test.mjs)",
+      "Bash(ffmpeg -version)",
+      "Bash(curl -sL -o \"/tmp/pw-check/sample.mp4\" \"https://www.w3schools.com/html/mov_bbb.mp4\" --max-time 30; ls -la /tmp/pw-check/sample.mp4)",
+      "Read(//tmp/pw-check/**)",
+      "Bash(cat \"/tmp/pw-check/sample.mp4\")",
+      "Bash(curl -sL -o \"/tmp/pw-check/sample.mp4\" \"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4\" --max-time 30; ls -la /tmp/pw-check/sample.mp4; file /tmp/pw-check/sample.mp4 2>/dev/null; head -c 20 /tmp/pw-check/sample.mp4 | xxd 2>/dev/null || head -c 100 /tmp/pw-check/sample.mp4)",
+      "Bash(node /tmp/pw-check/test-autoplay.mjs)",
+      "Bash(find / -maxdepth 4 -iname \"test.html\" 2>/dev/null; echo \"---\"; ls -la /tmp/pw-check/ 2>&1; echo \"---windows tmp---\"; ls -la /c/tmp/pw-check 2>&1)",
+      "Read(//c//**)"
+    ],
+    "additionalDirectories": [
+      "\\tmp\\pw-check",
+      "c:\\tmp\\pw-check"
     ]
   }
 }

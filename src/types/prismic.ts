@@ -3,6 +3,7 @@ import type {
   ImageField,
   KeyTextField,
   LinkField,
+  LinkToMediaField,
   PrismicDocumentWithoutUID,
   PrismicDocumentWithUID,
   RichTextField,
@@ -65,6 +66,9 @@ export type PortfolioDocumentData = {
   category: SelectField<PortfolioCategory>;
   year: KeyTextField;
   discipline: KeyTextField;
+  /** Miniatura de la grilla de portfolio: imagen, GIF o video. */
+  thumbnail: LinkToMediaField;
+  /** Imagen destacada mostrada dentro del post. */
   cover: ImageField;
 
   summary: RichTextField;

@@ -1,4 +1,5 @@
 import type { Dictionary, Locale } from "../types/i18n";
+import type { PortfolioCategory } from "../types/prismic";
 
 export const LOCALES: Locale[] = ["es", "en"];
 export const DEFAULT_LOCALE: Locale = "es";
@@ -52,4 +53,26 @@ export const dictionaries: Record<Locale, Dictionary> = { es, en };
 
 export function useTranslations(locale: Locale): Dictionary {
   return dictionaries[locale];
+}
+
+/** Category values are stored in Spanish in Prismic (shared Select options), so they're translated here. */
+const CATEGORY_LABELS: Record<Locale, Record<PortfolioCategory, string>> = {
+  es: {
+    "Branding e Identidad": "Branding e Identidad",
+    "Digital y UX/UI": "Digital y UX/UI",
+    "Packaging y Retail": "Packaging y Retail",
+  },
+  en: {
+    "Branding e Identidad": "Branding and identity",
+    "Digital y UX/UI": "Digital and UX/UI",
+    "Packaging y Retail": "Packaging and retail",
+  },
+};
+
+export function translateCategory(
+  category: PortfolioCategory | null | undefined,
+  locale: Locale,
+): string {
+  if (!category) return "";
+  return CATEGORY_LABELS[locale][category] ?? category;
 }

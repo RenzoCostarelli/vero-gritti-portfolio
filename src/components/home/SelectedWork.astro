@@ -27,7 +27,9 @@ const projectIds = projectLinks
   .filter((id): id is string => Boolean(id));
 
 const projectDocs = projectIds.length
-  ? await client.getByIDs<PortfolioDocument>(projectIds)
+  ? await client.getByIDs<PortfolioDocument>(projectIds, {
+      lang: PRISMIC_LANG_BY_LOCALE[locale],
+    })
   : null;
 
 const featured = projectIds

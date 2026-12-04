@@ -1,6 +1,6 @@
 ---
 import { createClient, getPortfolioDocuments } from "../../lib/prismicio";
-import { PRISMIC_LANG_BY_LOCALE } from "../../lib/i18n";
+import { PRISMIC_LANG_BY_LOCALE, translateCategory } from "../../lib/i18n";
 import type { Locale } from "../../types/i18n";
 import Reveal from "../animations/Reveal.astro";
 import ProjectCard from "../ProjectCard.astro";
@@ -19,7 +19,9 @@ const projects = await getPortfolioDocuments(
 
 const categories = [
   allLabel,
-  ...Array.from(new Set(projects.map((p) => p.data.category))),
+  ...Array.from(
+    new Set(projects.map((p) => translateCategory(p.data.category, locale))),
+  ),
 ];
 ---
 
@@ -49,7 +51,7 @@ const categories = [
     <!-- Project grid -->
     <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
       {projects.map((project, i) => (
-        <div data-project-item data-project-category={project.data.category}>
+        <div data-project-item data-project-category={translateCategory(project.data.category, locale)}>
           <Reveal delay={(i % 2) * 0.08}>
             <ProjectCard project={project} locale={locale} index={i} />
           </Reveal>

@@ -1,6 +1,6 @@
 ---
 import { isFilled } from "@prismicio/client";
-import { localizePath } from "../lib/i18n";
+import { localizePath, translateCategory } from "../lib/i18n";
 import type { PortfolioDocument } from "../types/prismic";
 import type { Locale } from "../types/i18n";
 
@@ -63,7 +63,7 @@ const thumbnailAlt = hasThumbnail ? title || "" : cover.alt || title || "";
         {title}
       </h3>
       <p class="mt-1 text-sm text-muted-foreground">
-        {category}
+        {translateCategory(category, locale)}
       </p>
     </div>
     <div class="text-right">

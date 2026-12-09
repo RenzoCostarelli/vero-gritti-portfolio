@@ -1,6 +1,6 @@
 {
-  "name": "Verónica Rositto Gritti",
-  "short_name": "Vero Gritti",
+  "name": "MyWebSite",
+  "short_name": "MySite",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
